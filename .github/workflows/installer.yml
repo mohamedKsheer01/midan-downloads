@@ -12,15 +12,21 @@ permissions:
   contents: read
 jobs:
   native:
-    if: github.actor == 'mohamedKsheer01' && github.repository == 'mohamedKsheer01/midan-downloads' && github.ref == 'refs/heads/main'
+    if: github.repository == 'mohamedKsheer01/midan-downloads' && github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: deb, group: linux, link: MIDAN_TEMP_497535104_X64_DEB}
-          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: deb, group: linux, link: MIDAN_TEMP_497535104_ARM64_DEB}
-          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: rpm, group: linux, link: MIDAN_TEMP_497535104_X64_RPM}
-          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: rpm, group: linux, link: MIDAN_TEMP_497535104_ARM64_RPM}
+          - {runner: macos-26, target: darwin-arm64, arch: arm64, ext: pkg, group: mac}
+          - {runner: macos-15-intel, target: darwin-x64, arch: x64, ext: pkg, group: mac}
+          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: deb, group: linux}
+          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: deb, group: linux}
+          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: rpm, group: linux}
+          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: rpm, group: linux}
+          - {runner: windows-2022, target: win-x86, arch: x86, ext: exe, group: windows}
+          - {runner: windows-2022, target: win-x86, arch: x86, ext: msi, group: windows}
+          - {runner: windows-2022, target: win-x64, arch: x64, ext: exe, group: windows}
+          - {runner: windows-2022, target: win-x64, arch: x64, ext: msi, group: windows}
     runs-on: ${{ matrix.runner }}
     name: '${{ matrix.target }}.${{ matrix.ext }}'
     timeout-minutes: 18
@@ -30,15 +36,7 @@ jobs:
       FORMAT: ${{ matrix.ext }}
       FILE: Midan-Setup-0.1.1-${{ matrix.target }}.${{ matrix.ext }}
     steps:
-      - name: Fetch one candidate from a temporary HTTPS download link
-        shell: bash
-        env:
-          INSTALLER_URL: ${{ secrets[matrix.link] }}
-        run: |
-          set -euo pipefail
-          [[ "$INSTALLER_URL" == https://release-assets.githubusercontent.com/* || "$INSTALLER_URL" == https://objects.githubusercontent.com/* ]]
-          curl -fsS --proto '=https' --max-time 180 --retry 3 "$INSTALLER_URL" -o "midan.$FORMAT"
-      - name: Verify pinned installer checksum
+      - name: Download and verify installer against pinned digest
         shell: bash
         run: |
           set -euo pipefail
@@ -46,6 +44,7 @@ jobs:
           git -c core.autocrlf=false fetch -q --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git -c core.autocrlf=false checkout -q FETCH_HEAD -- .github/native
           cp .github/native/* .
+          curl -fsSL --proto '=https' --proto-redir '=https' --retry 4 --max-time 180 -o "midan.$FORMAT" "https://github.com/$GITHUB_REPOSITORY/releases/download/v0.1.1-r3/$FILE"
           expected=$(awk -v name="$FILE" '$2==name {print $1}' SHA256SUMS.txt)
           if command -v sha256sum >/dev/null; then actual=$(sha256sum "midan.$FORMAT"); else actual=$(shasum -a 256 "midan.$FORMAT"); fi
           [[ ${#expected} == 64 && ${actual%% *} == "$expected" ]]
