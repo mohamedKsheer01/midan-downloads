@@ -1,6 +1,6 @@
 #!/bin/bash
 # Disposable Linux workers only. Use separate jobs: bash linux.sh deb / bash linux.sh rpm
-set -euo pipefail
+set -Eeuo pipefail
 mode=$1
 if [[ $mode == fedora-guest ]]; then
   set -x
@@ -76,7 +76,17 @@ for path in "$app" "$entry" "$unit" "$data" /etc/midan; do
   [[ ! -e $path && ! -L $path ]] || { echo 'Existing installation. Stopping.'; exit 1; }
 done
 if id midan >/dev/null 2>&1; then echo 'Existing Midan account. Stopping.'; exit 1; fi
-trap 'as_root systemctl show midan.service -p ActiveState -p SubState -p Result -p ExecMainStatus || true' ERR
+diagnose() {
+  trap - ERR
+  set +e
+  as_root systemctl show midan.service -p ActiveState -p SubState -p Result -p ExecMainStatus
+  as_root journalctl --no-pager -n 35 -u midan.service
+  ls -ld /opt /opt/midan /opt/midan/node /var/lib/midan
+  command -v ldd && ldd /opt/midan/node
+  /opt/midan/node --version
+  exit 1
+}
+trap diagnose ERR
 
 install_package() {
   if [[ $mode == deb ]]; then
