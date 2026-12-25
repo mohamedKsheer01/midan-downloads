@@ -17,10 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: deb, group: linux}
-          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: deb, group: linux}
-          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: rpm, group: linux}
-          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: rpm, group: linux}
+          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: deb, group: linux, link: MIDAN_TEMP_497535104_X64_DEB}
+          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: deb, group: linux, link: MIDAN_TEMP_497535104_ARM64_DEB}
+          - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: rpm, group: linux, link: MIDAN_TEMP_497535104_X64_RPM}
+          - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: rpm, group: linux, link: MIDAN_TEMP_497535104_ARM64_RPM}
     runs-on: ${{ matrix.runner }}
     name: '${{ matrix.target }}.${{ matrix.ext }}'
     timeout-minutes: 18
@@ -30,19 +30,14 @@ jobs:
       FORMAT: ${{ matrix.ext }}
       FILE: Midan-Setup-0.1.1-${{ matrix.target }}.${{ matrix.ext }}
     steps:
-      - name: Fetch only the selected draft installer from this repository
+      - name: Fetch one candidate from a temporary HTTPS download link
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          INSTALLER_URL: ${{ secrets[matrix.link] }}
         run: |
           set -euo pipefail
-          for i in {1..45}; do
-            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/497535104" --jq '.assets[]|select(.state=="uploaded")|[.name,.id]|@tsv' | awk -v f="$FILE" '$1==f {print $2}')
-            if [[ "$asset" =~ ^[0-9]+$ ]]; then break; fi
-            sleep 12
-          done
-          [[ "$asset" =~ ^[0-9]+$ ]]
-          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > "midan.$FORMAT"
+          [[ "$INSTALLER_URL" == https://release-assets.githubusercontent.com/* || "$INSTALLER_URL" == https://objects.githubusercontent.com/* ]]
+          curl -fsS --proto '=https' --max-time 180 --retry 3 "$INSTALLER_URL" -o "midan.$FORMAT"
       - name: Verify pinned installer checksum
         shell: bash
         run: |
