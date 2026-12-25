@@ -16,7 +16,9 @@ else
     # loopback device. Do not install RPMs with dependency checks disabled.
     sudo apt-get -qq update
     sudo apt-get -qq install -y --no-install-recommends systemd-container
-    root="$(mktemp -d "$RUNNER_TEMP/fedora.XXXXXXXX")"
+    # Keep the workspace private but give the guest's / its normal search permissions.
+    root="$(mktemp -d "$RUNNER_TEMP/fedora.XXXXXXXX")/rootfs"
+    sudo install -d -m 755 -o root -g root "$root"
     image=
     for i in registry.fedoraproject.org/fedora:44 docker.io/library/fedora:44; do
       if docker pull "$i"; then image=$i; break; fi
@@ -28,6 +30,7 @@ else
     docker start -a "$cid"
     [[ "$(docker inspect -f '{{.State.ExitCode}}' "$cid")" == 0 ]]
     docker export "$cid" | sudo tar -C "$root" -xf -
+    sudo chmod 755 "$root"
     sudo install -d -m 700 "$root/midan-test"
     sudo install -m 600 "$0" "$root/midan-test/linux.sh"
     sudo install -m 600 midan.rpm smoke.py "$root/midan-test"
