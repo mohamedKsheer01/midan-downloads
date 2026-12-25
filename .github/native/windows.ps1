@@ -109,3 +109,10 @@ foreach ($name in $before.Keys) {
     if ((Get-FileHash -LiteralPath (Join-Path $dataDir $name) -Algorithm SHA256).Hash -ne $before[$name]) { throw 'Stored customer state changed on uninstall.' }
 }
 Write-Output 'Removal preserved the company database, installation identity and recovery settings.'
+
+Invoke-MidanSetup
+Confirm-MidanReady
+& $python $smoke verify
+if ($LASTEXITCODE -ne 0) {throw 'Reinstallation did not preserve state'}
+Write-Output 'Reinstall retained login, license and project.'
+Invoke-MidanSetup -Remove

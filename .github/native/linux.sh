@@ -3,8 +3,8 @@
 set -euo pipefail
 mode=$1
 if [[ $mode == fedora-guest ]]; then
-  [[ $EUID == 0 && $PWD == /midan-test && -f /run/systemd/container ]]
-  [[ $(cat /run/systemd/container) == systemd-nspawn ]]
+  set -x
+  [[ $EUID == 0 && $PWD == /midan-test && $(systemd-detect-virt --container) == systemd-nspawn ]]
   mode=rpm
   admin=()
 else
@@ -23,7 +23,7 @@ else
     done
     [[ -n $image ]]
     cid=$(docker create "$image" /bin/bash -ec \
-      'dnf -y --setopt=install_weak_deps=False install systemd dbus-daemon shadow-utils libstdc++ python3 procps-ng && dnf clean all')
+      'dnf -y --setopt=install_weak_deps=False install systemd dbus-broker dbus-daemon shadow-utils libstdc++ python3 procps-ng && dnf clean all')
     trap 'docker rm -f "$cid" >/dev/null || true' EXIT
     docker start -a "$cid"
     [[ "$(docker inspect -f '{{.State.ExitCode}}' "$cid")" == 0 ]]
@@ -42,15 +42,19 @@ WorkingDirectory=/midan-test
 ExecStart=/bin/bash linux.sh fedora-guest
 ExecStartPost=/usr/bin/touch /midan-test/passed
 ExecStopPost=/usr/bin/systemctl --no-block poweroff
-StandardOutput=journal+console
-StandardError=journal+console
+StandardOutput=append:/midan-test/report.txt
+StandardError=inherit
 TimeoutStartSec=300
 UNIT
     sudo mkdir -p "$root/etc/systemd/system/multi-user.target.wants"
     sudo ln -s ../midan-test.service "$root/etc/systemd/system/multi-user.target.wants/midan-test.service"
-    sudo timeout 390s systemd-nspawn --boot --quiet --directory="$root" --machine=midan-rpm \
+    echo 'Booting clean Fedora systemd test container'
+    result=0
+    sudo timeout 390s systemd-nspawn --boot --directory="$root" --machine=midan-rpm \
       --settings=no --private-network --resolv-conf=off --console=pipe --register=no --link-journal=no \
-      -- --unit=multi-user.target
+      -- --unit=multi-user.target --show-status=yes || result=$?
+    sudo cat "$root/midan-test/report.txt"
+    [[ $result == 0 ]]
     sudo test -f "$root/midan-test/passed"
     echo 'Fedora RPM and systemd lifecycle passed'
     exit 0
