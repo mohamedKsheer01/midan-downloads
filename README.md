@@ -6,13 +6,13 @@
 
 | نظام التشغيل · System | النسخة المناسبة · Installer |
 | --- | --- |
-| Windows ‏64 bit | [EXE · 64-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-win-x64.exe) · [MSI · 64-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-win-x64.msi) |
-| Windows ‏32 bit | [EXE · 32-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-win-x86.exe) · [MSI · 32-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-win-x86.msi) |
-| macOS | [Apple Silicon](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-darwin-arm64.pkg) · [Intel](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-darwin-x64.pkg) |
-| Ubuntu / Debian | [DEB · x64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-linux-x64.deb) · [DEB · ARM64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-linux-arm64.deb) |
-| Linux RPM | [RPM · x64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-linux-x64.rpm) · [RPM · ARM64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/Midan-Setup-0.1.1-linux-arm64.rpm) |
+| Windows ‏64 bit | [EXE · 64-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-win-x64.exe) · [MSI · 64-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-win-x64.msi) |
+| Windows ‏32 bit | [EXE · 32-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-win-x86.exe) · [MSI · 32-bit](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-win-x86.msi) |
+| macOS | [Apple Silicon](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-darwin-arm64.pkg) · [Intel](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-darwin-x64.pkg) |
+| Ubuntu / Debian | [DEB · x64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-linux-x64.deb) · [DEB · ARM64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-linux-arm64.deb) |
+| Linux RPM | [RPM · x64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-linux-x64.rpm) · [RPM · ARM64](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/Midan-Setup-0.1.1-linux-arm64.rpm) |
 
-[بصمات الملفات · SHA-256](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1/SHA256SUMS.txt)
+[بصمات الملفات · SHA-256](https://github.com/mohamedKsheer01/midan-downloads/releases/download/v0.1.1-r2/SHA256SUMS.txt)
 
 هذه نسخة تقييم محلية. لا تحمل المثبّتات شهادة توقيع تجارية لنظام التشغيل. تحقّق من مصدر الملف ولا تعطّل حماية جهازك. إذا كانت لديك نسخة قائمة، احتفظ بنسخة احتياطية واطلب تحديثًا متوافقًا من الناشر.
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="430" viewBox="0 0 700 430" fill="none" stroke="#7bd6cc" stroke-width="1.2" stroke-linejoin="round">
+<defs>
+ <pattern id="floor" x="0" y="0" width="34" height="27" patternUnits="userSpaceOnUse"><path d="M0 27V0H34M0 5H34M5 5V27M29 5V27" opacity=".8"/></pattern>
+ <pattern id="wall" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0V10" opacity=".5"/></pattern>
+ <pattern id="truss" x="0" y="2" width="32" height="15" patternUnits="userSpaceOnUse"><path d="M0 15 16 0 32 15"/></pattern>
+</defs>
+<g opacity=".5"><path d="M14 303 90 267l76 36v105M90 267v145m53-126V174l105-50 47 22v116m-47-138v159m176-111 116-50 56 22v264m-56-286v290m56-168 85-44v209m-85-144 85-44"/></g>
+<g transform="matrix(1 -.34 0 1 0 2)"><path d="M45 427V316h102v172m88 13V338h170v200M446 531V267h136v331" fill="#123b48"/>
+<path d="M47 426V320h98v170M237 502V343h166v189M448 548V271h132v330" fill="url(#floor)"/>
+<path d="M460 267v-22h90v22m-81-22v-14h65v14M446 282h136M235 351h170M45 326h102"/>
+</g>
+<g transform="matrix(1 .44 0 1 0 0)"><path d="M147 204h69v151h-69zm189-138h110v239H336zm246-251h60v332h-60" fill="#113744"/>
+<path d="M147 204h69v151h-69zm189-138h110v239H336zm246-251h60v332h-60" fill="url(#wall)"/>
+<path d="M147 216h69M336 78h110M582-174h60"/></g>
+<path d="m336 214 136-46 110 48M446 191l-110 23m-101 46 105-39M235 260l-61-26M45 303l82-30 20-6M336 215v-24l-16-8v35M304 236v-54M254 255v-30m216-129v-29m15 30V72"/>
+<g stroke="#ffcd86" stroke-width="1.65">
+<path d="M197 265V73l11-54 11 54v190m-22-168 22 22-22 22 22 22-22 22 22 22-22 22 22 22M197 117l22-22M197 161l22-22M197 205l22-22M197 249l22-22M208 19 52 79m156-60 208 60M208 19l112 60m-112-60-80 60M42 79h423l25 15H42z" />
+<path d="M42 79h422v15H42z" fill="url(#truss)"/><path d="M182 77V60h12v17m25 17h21v20h-21m-161-20h28v17H58zM383 94v51m8-51v51m-8 0h8l-4 8v6m0 0c16 0-2 20-6 7"/>
+</g>
+<path d="M5 407h690M10 414h685M15 422h679M39 48v366m625-370v370M10 37h678" opacity=".4" stroke-dasharray="8 9"/>
+</svg>
