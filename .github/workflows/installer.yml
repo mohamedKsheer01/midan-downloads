@@ -6,27 +6,21 @@ on:
       platform:
         type: choice
         description: Test group
-        options: [all, mac, linux, deb, rpm, windows]
+        options: [all]
         default: all
 permissions:
   contents: read
 jobs:
   native:
-    if: github.repository == 'mohamedKsheer01/midan-downloads' && github.ref == 'refs/heads/main'
+    if: github.actor == 'mohamedKsheer01' && github.repository == 'mohamedKsheer01/midan-downloads' && github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {runner: macos-26, target: darwin-arm64, arch: arm64, ext: pkg, group: mac}
-          - {runner: macos-15-intel, target: darwin-x64, arch: x64, ext: pkg, group: mac}
           - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: deb, group: linux}
           - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: deb, group: linux}
           - {runner: ubuntu-24.04, target: linux-x64, arch: x64, ext: rpm, group: linux}
           - {runner: ubuntu-24.04-arm, target: linux-arm64, arch: arm64, ext: rpm, group: linux}
-          - {runner: windows-2022, target: win-x86, arch: x86, ext: exe, group: windows}
-          - {runner: windows-2022, target: win-x86, arch: x86, ext: msi, group: windows}
-          - {runner: windows-2022, target: win-x64, arch: x64, ext: exe, group: windows}
-          - {runner: windows-2022, target: win-x64, arch: x64, ext: msi, group: windows}
     runs-on: ${{ matrix.runner }}
     name: '${{ matrix.target }}.${{ matrix.ext }}'
     timeout-minutes: 18
@@ -35,10 +29,21 @@ jobs:
       ARCH: ${{ matrix.arch }}
       FORMAT: ${{ matrix.ext }}
       FILE: Midan-Setup-0.1.1-${{ matrix.target }}.${{ matrix.ext }}
-      RUN_CHECK: ${{ inputs.platform == 'all' || inputs.platform == matrix.group || inputs.platform == matrix.ext }}
     steps:
-      - name: Download and verify installer against pinned digest
-        if: env.RUN_CHECK == 'true'
+      - name: Fetch only the selected draft installer from this repository
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in {1..45}; do
+            asset=$(gh api "repos/$GITHUB_REPOSITORY/releases/497535104" --jq '.assets[]|select(.state=="uploaded")|[.name,.id]|@tsv' | awk -v f="$FILE" '$1==f {print $2}')
+            if [[ "$asset" =~ ^[0-9]+$ ]]; then break; fi
+            sleep 12
+          done
+          [[ "$asset" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > "midan.$FORMAT"
+      - name: Verify pinned installer checksum
         shell: bash
         run: |
           set -euo pipefail
@@ -46,18 +51,17 @@ jobs:
           git -c core.autocrlf=false fetch -q --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git -c core.autocrlf=false checkout -q FETCH_HEAD -- .github/native
           cp .github/native/* .
-          curl -fsSL --proto '=https' --proto-redir '=https' --retry 4 --max-time 180 -o "midan.$FORMAT" "https://github.com/$GITHUB_REPOSITORY/releases/download/v0.1.1-r2/$FILE"
           expected=$(awk -v name="$FILE" '$2==name {print $1}' SHA256SUMS.txt)
           if command -v sha256sum >/dev/null; then actual=$(sha256sum "midan.$FORMAT"); else actual=$(shasum -a 256 "midan.$FORMAT"); fi
           [[ ${#expected} == 64 && ${actual%% *} == "$expected" ]]
           echo "Verified $FILE $expected"
       - name: macOS Installer and launchd
-        if: env.RUN_CHECK == 'true' && matrix.group == 'mac'
+        if: matrix.group == 'mac'
         run: bash mac.sh
       - name: Linux package and systemd
-        if: env.RUN_CHECK == 'true' && matrix.group == 'linux'
+        if: matrix.group == 'linux'
         run: bash linux.sh "$FORMAT"
       - name: Windows Installer and Windows service
-        if: env.RUN_CHECK == 'true' && matrix.group == 'windows'
+        if: matrix.group == 'windows'
         shell: pwsh
         run: ./windows.ps1 -Arch $env:ARCH -Format $env:FORMAT

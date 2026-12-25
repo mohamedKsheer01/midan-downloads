@@ -106,6 +106,10 @@ install_package() {
   grep -Fxq 'Exec=xdg-open http://127.0.0.1:8341/' "$entry"
   grep -Fxq 'Icon=/opt/midan/apps/web/brand.svg' "$entry"
   [[ -s $app/apps/web/brand.svg ]]
+  grep -Fxq 'ConditionFileIsExecutable=/opt/midan/node' "$unit"
+  if grep -q '^ConditionPathIsExecutable=' "$unit"; then return 1; fi
+  [[ $(as_root systemctl show midan.service -p ConditionResult --value) == yes ]]
+  echo 'Verified the installed executable condition in the live service manager'
   as_root systemctl is-enabled --quiet midan.service
 }
 ready() {

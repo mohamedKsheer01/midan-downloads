@@ -1,9 +1,9 @@
 e5a20079d0fab833c01095c28f79a3bcf25c94c649aeda8c3b75202222db758b  Midan-Setup-0.1.1-darwin-arm64.pkg
 f02b27a12fdc7ef706dbbe4c6ef5aaece87a33a401ad29967bb5af39827f1581  Midan-Setup-0.1.1-darwin-x64.pkg
-e34ed2453108721ab8d88e74d56ebb211082bba6ea82a13ea3563b711b0696f3  Midan-Setup-0.1.1-linux-arm64.deb
-06796801ca76d9a50733759f7e4a6d22c7e51df6fa5eb4773c99150bfa1ebe81  Midan-Setup-0.1.1-linux-arm64.rpm
-fab7d948327c2f436ae5e3025ea30a5533934785f5187db4170ac66c640dfd2a  Midan-Setup-0.1.1-linux-x64.deb
-9e9cbe9caca8242c8b31ee919eed76723650fe6db1c05b38b93f783fa6cd6409  Midan-Setup-0.1.1-linux-x64.rpm
+ff5b9639681f987428a51e8f714f08d15cc5eb694cd3992ec34da2c09e456bc4  Midan-Setup-0.1.1-linux-arm64.deb
+97c191d5f6d99be7d9f5344f820ae29bf8173f50a930d57287a98f9f9ee5568e  Midan-Setup-0.1.1-linux-arm64.rpm
+0e1b7b0bffdae7590c9589d7cde2cbaa78ea04831a565e9b5e143bfaa2da8e43  Midan-Setup-0.1.1-linux-x64.deb
+0d885b202bc3461a2a0f50cdfe16183b74037c42b86d08e709dd25b97aee4239  Midan-Setup-0.1.1-linux-x64.rpm
 e7c791ca15458f1cef22341eb460e085c409089184fbf5046b6732260ba304bf  Midan-Setup-0.1.1-win-x64.exe
 6b5cfa8a5ff63c24f98eccc09594a8d905315d75b1de94393f510451e2af491d  Midan-Setup-0.1.1-win-x64.msi
 9249ddb8d6e29f2bd328dac777af4f61df015d2d566a3315d83583afa1ef298d  Midan-Setup-0.1.1-win-x86.exe
